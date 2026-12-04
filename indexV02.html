@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#28235c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Parte de Feina TMV26X - CIFP L'Embat</title>
+    <style>
+        :root {
+            --primary: #28235c;
+            --primary-light: #3b3482;
+            --accent: #951b53;
+            --accent-hover: #7a1443;
+            --bg: #f4f3f8;
+            --card: #ffffff;
+            --text: #1e1b38;
+            --text-muted: #5c587a;
+            --border: #d4d1e3;
+            --success: #16a34a;
+            --warning: #eab308;
+            --orange: #f97316;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: #ffffff;
+            color: var(--primary);
+            padding: 12px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(40, 35, 92, 0.12);
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-brand img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-titles {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-titles h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .header-titles span {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        header span.badge {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .tabs {
+            display: flex;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 71px;
+            z-index: 99;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            background: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(40, 35, 92, 0.05);
+            border: 1px solid rgba(40, 35, 92, 0.08);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #f2eff7;
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label.field-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .sub-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text);
+            background-color: #faf9fc;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(149, 27, 83, 0.12);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .epi-subtitle {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 12px 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chip-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .chip-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .chip-item {
+            position: relative;
+        }
+
+        .chip-item input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .chip-item span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 6px;
+            background: #f4f3f8;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s;
+            min-height: 44px;
+            user-select: none;
+        }
+
+        .chip-item input:checked + span {
+            background: #fdf2f7;
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(149, 27, 83, 0.18);
+        }
+
+        .radio-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .radio-grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .radio-btn {
+            position: relative;
+        }
+
+        .radio-btn input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-btn span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: #faf9fc;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .radio-btn input:checked + span {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .radio-btn.opt-si input:checked + span { background: var(--success); border-color: var(--success); color: white; }
+        .radio-btn.opt-notot input:checked + span { background: var(--warning); border-color: var(--warning); color: #1e293b; }
+        .radio-btn.opt-no input:checked + span { background: var(--orange); border-color: var(--orange); color: white; }
+        .radio-btn.opt-desastre input:checked + span { background: var(--danger); border-color: var(--danger); color: white; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(149, 27, 83, 0.3);
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .btn-submit:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(40, 35, 92, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 18px;
+            padding: 28px 24px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            border-top: 5px solid var(--accent);
+        }
+
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            background: #dcfce7;
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 16px auto;
+        }
+
+        .modal-box h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-modal {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .btn-export {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .history-item {
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 5px rgba(40, 35, 92, 0.06);
+        }
+
+        .history-item h3 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .history-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .history-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #f4f3f8;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-brand">
+            <div class="header-titles">
+                <h1>CIFP L'EMBAT · Parte de Feina</h1>
+                <span>Taller Nàutic</span>
+            </div>
+        </div>
+        <span class="badge">TMV26X</span>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('form-view', this)">📝 Nou Parte</button>
+        <button class="tab-btn" onclick="switchTab('history-view', this)">📋 Historial (<span id="count-badge">0</span>)</button>
+    </nav>
+
+    <div class="container">
+        <!-- VISTA 1: FORMULARI -->
+        <div id="form-view" class="view active">
+            <form id="parteForm">
+                
+                <!-- 1. IDENTIFICACIÓ -->
+                <div class="card">
+                    <div class="card-title">👤 Identificació</div>
+                    <div class="form-group">
+                        <label class="field-label" for="grup">Grup *</label>
+                        <select id="grup" name="grup" required>
+                            <option value="" disabled selected>Selecciona el teu grup...</option>
+                            <option value="Grup 01">Grup 01</option>
+                            <option value="Grup 02">Grup 02</option>
+                            <option value="Grup 03">Grup 03</option>
+                            <option value="Grup 04">Grup 04</option>
+                            <option value="Grup 05">Grup 05</option>
+                            <option value="Grup 06">Grup 06</option>
+                            <option value="Grup 07">Grup 07</option>
+                            <option value="Grup 08">Grup 08</option>
+                            <option value="Grup 09">Grup 09</option>
+                            <option value="Grup 10">Grup 10</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="treballador">Treballador (Alumne/a) *</label>
+                        <input type="text" id="treballador" name="treballador" placeholder="Nom i llinatges" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="dia">Dia *</label>
+                        <input type="date" id="dia" name="dia" required>
+                    </div>
+                </div>
+
+                <!-- 2. SEGURETAT LABORAL (INTACTE) -->
+                <div class="card">
+                    <div class="card-title">🦺 Seguretat Laboral</div>
+                    <span class="sub-label">Marca la indumentària i els EPIs utilitzats avui:</span>
+                    
+                    <div class="epi-subtitle">Indumentària Bàsica (Obligatòria)</div>
+                    <div class="chip-grid-2" id="epi-basica-grid"></div>
+
+                    <div class="epi-subtitle" style="margin-top: 16px;">Indumentària Addicional / EPIs (Opcional segons tasca)</div>
+                    <div class="chip-grid-3" id="epi-addicional-grid"></div>
+                </div>
+
+                <!-- 3. TASCA A REALITZAR -->
+                <div class="card">
+                    <div class="card-title">⛵ Tasca a realitzar</div>
+                    <div class="form-group">
+                        <label class="field-label" for="tascaTipus">Tipus d'activitat *</label>
+                        <select id="tascaTipus" name="tascaTipus" required>
+                            <option value="" disabled selected>Selecciona una opció...</option>
+                            <option value="Tasca">Tasca</option>
+                            <option value="Pràctica">Pràctica</option>
+                            <option value="Panell">Panell</option>
+                            <option value="Maqueta">Maqueta</option>
+                            <option value="Reparació embarcació">Reparació embarcació</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="tascaDetall">Descripció / Embarcació (Opcional)</label>
+                        <input type="text" id="tascaDetall" name="tascaDetall" placeholder="Ex: Embarcació Penya, quadre elèctric...">
+                    </div>
+                </div>
+
+                <!-- 4. DESENVOLUPAMENT DE LA FEINA -->
+                <div class="card">
+                    <div class="card-title">🔧 Desenvolupament tècnic</div>
+                    
+                    <div class="form-group">
+                        <label class="field-label" for="feinaFeta">Feina feta *</label>
+                        <textarea id="feinaFeta" name="feinaFeta" placeholder="Descriu pas a pas les operacions realitzades..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="resultats">Resultats *</label>
+                        <textarea id="resultats" name="resultats" placeholder="Comprovacions, mesures elèctriques o funcionament observat..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="eines">Eines i material utilitzats *</label>
+                        <textarea id="eines" name="eines" placeholder="Ex: Polímetre, pelacables, terminals faston, cable 2.5mm..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="problemes">Problemes trobats</label>
+                        <textarea id="problemes" name="problemes" placeholder="Avaries imprevistes, manca de material, dubtes... (Escriu 'Cap' si tot ha anat bé)"></textarea>
+                    </div>
+                </div>
+
+                <!-- 5. TANCAMENT I ORDRE (INTACTE) -->
+                <div class="card">
+                    <div class="card-title">✅ Tancament i Ordre al Taller</div>
+                    
+                    <div class="form-group">
+                        <label class="field-label">Tasca acabada *</label>
+                        <div class="radio-row">
+                            <label class="radio-btn opt-si">
+                                <input type="radio" name="tascaAcabada" value="Si" required>
+                                <span>Sí</span>
+                            </label>
+                            <label class="radio-btn opt-desastre">
+                                <input type="radio" name="tascaAcabada" value="NO">
+                                <span>NO</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 18px;">
+                        <label class="field-label">Final de la feina *</label>
+                        <span class="sub-label">Taller net, col·locat, eines al seu lloc i finestres tancades:</span>
+                        <div class="radio-grid-4">
+                            <label class="radio-btn opt-si">
+                                <input type="radio" name="finalFeina" value="Si" required>
+                                <span>Sí</span>
+                            </label>
+                            <label class="radio-btn opt-notot">
+                                <input type="radio" name="finalFeina" value="No tot">
+                                <span>No tot</span>
+                            </label>
+                            <label class="radio-btn opt-no">
+                                <input type="radio" name="finalFeina" value="No">
+                                <span>No</span>
+                            </label>
+                            <label class="radio-btn opt-desastre">
+                                <input type="radio" name="finalFeina" value="Un desastre!!">
+                                <span>Un desastre!!</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">📤 Entregar Parte de Feina</button>
+            </form>
+        </div>
+
+        <!-- VISTA 2: HISTORIAL -->
+        <div id="history-view" class="view">
+            <div class="history-header">
+                <h2 style="font-size: 1.1rem; color: var(--primary);">Partes enviats</h2>
+                <button class="btn-export" onclick="exportToCSV()">📥 Exportar còpia CSV</button>
+            </div>
+            <div id="history-list"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓ -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <div class="modal-icon" id="modal-icon">✓</div>
+            <h2 id="modal-title">Parte de feina entregat satisfactòriament</h2>
+            <p id="modal-msg">Les dades s'han enviat al full de registre del professor i s'han desat al teu historial.</p>
+            <button class="btn-modal" onclick="closeModal()">D'acord</button>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgR9IIbj-pZSuIfgdtaDsnNQ-xFE27NpqyQ45J5fXSoUHTqTBQz_fl9j752in8TTrM/exec";
+
+        const indumentariaBasica = ["Sabates", "Calçons", "Camiseta", "Guarda pits"];
+        const indumentariaAddicional = ["Guants", "Ulleres", "Taps", "Casc", "Pantalla"];
+
+        function renderChips(containerId, inputName, itemsList) {
+            const container = document.getElementById(containerId);
+            itemsList.forEach(item => {
+                const label = document.createElement('label');
+                label.className = 'chip-item';
+                label.innerHTML = `
+                    <input type="checkbox" name="${inputName}" value="${item}">
+                    <span>${item}</span>
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        renderChips('epi-basica-grid', 'epiBasica', indumentariaBasica);
+        renderChips('epi-addicional-grid', 'epiAddicional', indumentariaAddicional);
+
+        document.getElementById('dia').valueAsDate = new Date();
+
+        function switchTab(viewId, btn) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            btn.classList.add('active');
+            if (viewId === 'history-view') renderHistory();
+        }
+
+        function getPartes() {
+            return JSON.parse(localStorage.getItem('partes_tmv26x') || '[]');
+        }
+
+        function updateBadge() {
+            document.getElementById('count-badge').textContent = getPartes().length;
+        }
+
+        async function sendToGoogleSheets(parteData) {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(parteData)
+            });
+            return true;
+        }
+
+        document.getElementById('parteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "⏳ Enviant parte...";
+
+            const grup = document.getElementById('grup').value;
+            const treballador = document.getElementById('treballador').value.trim();
+            const dia = document.getElementById('dia').value;
+
+            const epiBasica = Array.from(document.querySelectorAll('input[name="epiBasica"]:checked')).map(cb => cb.value);
+            const epiAddicional = Array.from(document.querySelectorAll('input[name="epiAddicional"]:checked')).map(cb => cb.value);
+            
+            const tascaTipus = document.getElementById('tascaTipus').value;
+            const tascaDetall = document.getElementById('tascaDetall').value.trim();
+            const tasca = tascaDetall ? `${tascaTipus} - ${tascaDetall}` : tascaTipus;
+
+            const feinaFeta = document.getElementById('feinaFeta').value.trim();
+            const resultats = document.getElementById('resultats').value.trim();
+            const eines = document.getElementById('eines').value.trim();
+            const problemes = document.getElementById('problemes').value.trim() || 'Cap';
+            const tascaAcabada = document.querySelector('input[name="tascaAcabada"]:checked').value;
+            const finalFeina = document.querySelector('input[name="finalFeina"]:checked').value;
+
+            const nouParte = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString('ca-ES'),
+                grup,
+                treballador,
+                dia,
+                epiBasica: epiBasica.join(', ') || 'Cap',
+                epiAddicional: epiAddicional.join(', ') || 'Cap',
+                tasca,
+                feinaFeta,
+                resultats,
+                eines,
+                problemes,
+                tascaAcabada,
+                finalFeina
+            };
+
+            const modalIcon = document.getElementById('modal-icon');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMsg = document.getElementById('modal-msg');
+
+            try {
+                await sendToGoogleSheets(nouParte);
+
+                modalIcon.style.background = '#dcfce7';
+                modalIcon.style.color = 'var(--success)';
+                modalIcon.textContent = '✓';
+                modalTitle.textContent = "Parte de feina entregat satisfactòriament";
+                modalMsg.textContent = "Les dades s'han enviat al full de registre del professor i s'han desat al teu historial.";
+            } catch (error) {
+                console.error("Error enviant a Google Sheets:", error);
+
+                modalIcon.style.background = '#fef3c7';
+                modalIcon.style.color = '#d97706';
+                modalIcon.textContent = '!';
+                modalTitle.textContent = "Desat només en local (Sense connexió)";
+                modalMsg.textContent = "No s'ha pogut connectar amb el full de càlcul del professor. El parte s'ha guardat al teu historial del mòbil; revisa la connexió.";
+            }
+
+            const partes = getPartes();
+            partes.unshift(nouParte);
+            localStorage.setItem('partes_tmv26x', JSON.stringify(partes));
+
+            this.reset();
+            document.getElementById('grup').value = grup;
+            document.getElementById('treballador').value = treballador;
+            document.getElementById('dia').valueAsDate = new Date();
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "📤 Entregar Parte de Feina";
+            updateBadge();
+            document.getElementById('confirmModal').style.display = 'flex';
+        });
+
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('history-list');
+            const partes = getPartes();
+
+            if (partes.length === 0) {
+                list.innerHTML = `<div class="empty-state">Encara no hi ha cap parte enviat des d'aquest mòbil.</div>`;
+                return;
+            }
+
+            list.innerHTML = partes.map(p => `
+                <div class="history-item">
+                    <h3>${p.tasca}</h3>
+                    <div class="history-meta">📅 ${p.dia} | 👤 ${p.treballador} (${p.grup})</div>
+                    <p style="font-size: 0.85rem; margin-bottom: 8px; color: #1e1b38;"><strong>Feina:</strong> ${p.feinaFeta}</p>
+                    <div class="history-tags">
+                        <span class="tag">Acabada: ${p.tascaAcabada}</span>
+                        <span class="tag">Taller: ${p.finalFeina}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportToCSV() {
+            const partes = getPartes();
+            if (partes.length === 0) {
+                alert("No hi ha dades per exportar.");
+                return;
+            }
+
+            const headers = [
+                "Data Registre", "Grup", "Treballador", "Dia", 
+                "Indumentària Bàsica", "Indumentària Addicional", 
+                "Tasca a realitzar", "Feina feta", "Resultats", 
+                "Eines i material", "Problemes trobats", 
+                "Tasca acabada", "Final de la feina"
+            ];
+
+            const rows = partes.map(p => [
+                p.timestamp, p.grup, p.treballador, p.dia,
+                p.epiBasica, p.epiAddicional, p.tasca,
+                p.feinaFeta, p.resultats, p.eines, 
+                p.problemes, p.tascaAcabada, p.finalFeina
+            ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(';'));
+
+            const csvContent = "\uFEFF" + [headers.join(';'), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `Partes_TMV26X_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        updateBadge();
+    </script>
+</body>
+</html>
